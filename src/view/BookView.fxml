@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="controller.BookController">
+    <top>
+        <HBox spacing="10" alignment="CENTER" style="-fx-padding: 10;">
+            <Label text="QUẢN LÝ SÁCH" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="10" alignment="CENTER" style="-fx-padding: 15;">
+            <HBox spacing="10">
+                <TextField fx:id="txtId" promptText="Mã sách"/>
+                <TextField fx:id="txtTitle" promptText="Tên sách"/>
+                <TextField fx:id="txtAuthor" promptText="Tác giả"/>
+                <TextField fx:id="txtYear" promptText="Năm"/>
+                <TextField fx:id="txtPrice" promptText="Giá"/>
+                <Button text="Thêm" onAction="#addBook"/>
+                <Button text="Xóa" onAction="#deleteBook"/>
+            </HBox>
+
+            <TableView fx:id="tableBooks" prefHeight="400" prefWidth="800">
+                <columns>
+                    <TableColumn fx:id="colId" text="Mã sách" prefWidth="100"/>
+                    <TableColumn fx:id="colTitle" text="Tên sách" prefWidth="200"/>
+                    <TableColumn fx:id="colAuthor" text="Tác giả" prefWidth="150"/>
+                    <TableColumn fx:id="colYear" text="Năm" prefWidth="100"/>
+                    <TableColumn fx:id="colPrice" text="Giá" prefWidth="100"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="10">
+                <TextField fx:id="txtSearch" promptText="Tìm theo tên hoặc tác giả" />
+                <Button text="Tìm kiếm" onAction="#searchBook"/>
+                <Button text="Hiển thị tất cả" onAction="#resetTable"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
